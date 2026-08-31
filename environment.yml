@@ -1,0 +1,40 @@
+# Reproducible environment for Lunar-Traversability.
+# The author's existing micromamba env is `hzrdmp` (Python 3.13, PyTorch 2.12 + CUDA 13, RTX 4060 8GB).
+# This file documents the full intended stack; many libs (opencv, rasterio, skimage, matplotlib,
+# pillow, numba) are NOT yet present in `hzrdmp` and must be installed.
+#
+#   micromamba env create -f environment.yml        # fresh env named `lunar_traversability`
+#   # or add the missing deps into the existing env:
+#   micromamba install -n hzrdmp -c conda-forge opencv rasterio scikit-image matplotlib pillow numba
+name: lunar_traversability
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn        # conformal calibration utilities
+  - scikit-image        # SSIM, image ops
+  - opencv              # edge detection, morphology, image IO
+  - matplotlib
+  - pillow
+  - numba               # haversine / pairing acceleration
+  - rasterio            # geo raster IO (TIF/DEM)
+  - lxml                # PDS4 / XML metadata parsing
+  - pyproj              # coordinate transforms
+  - tqdm
+  - pyyaml
+  - requests
+  - pytest
+  - pip
+  - pip:
+      # GPU PyTorch is installed to match the local CUDA build (kept out of conda solve):
+      #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+      - torch
+      - torchvision
+      - timm            # SwinIR / transformer backbones
+      - lpips           # perceptual metric
+      - einops
+      - diffusers       # diffusion-based SR baseline
+      - huggingface_hub

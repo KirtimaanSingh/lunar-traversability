@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lunar_traversability"
+version = "0.0.1"
+description = "Reliability-aware lunar traversability from cross-resolution orbital (TMC/OHRC) data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "scikit-image",
+    "opencv-python",
+    "matplotlib",
+    "pillow",
+    "numba",
+    "rasterio",
+    "lxml",
+    "pyproj",
+    "tqdm",
+    "pyyaml",
+    "requests",
+]
+
+[project.optional-dependencies]
+ml = ["torch", "torchvision", "timm", "lpips", "einops", "diffusers", "huggingface_hub"]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]

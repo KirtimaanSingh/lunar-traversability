@@ -1,0 +1,97 @@
+# --- Lunar-Traversability: data, models, artifacts (PRADAN data must NEVER be committed) ---
+# Raw/staged PRADAN imagery is never committed; the CSV metadata indexes under data/interim/
+# ARE committed (they are what makes the analysis reproducible without redistributing imagery).
+data/raw/
+data/interim/extracted/
+*.img
+*.IMG
+*.tif
+*.tiff
+*.npz
+*.npy
+models/
+checkpoints/
+*.pb
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+saved_model/
+variables/
+
+# Large generated imagery / figures (keep locally, not in git)
+*.png
+*.jpg
+*.jpeg
+!docs/**/*.png
+!docs/**/*.jpg
+outputs/
+results/cache/
+runs/
+wandb/
+lightning_logs/
+
+# --- Private / not for publication ---
+reviewer_*.txt
+PROJECT.md
+documentation_PRADAN/
+demonstration/
+
+# --- PRADAN session artifacts (CONTAIN LIVE SESSION COOKIES — never commit) ---
+/ohrc_*.py
+/tmc_*.py
+.pradan_cookie
+*.pradan_session
+
+# --- Downloaded PRADAN product dirs / misc data files (never commit) ---
+ch2_*/
+pradan.issdc.gov.in/
+*.lbr
+*.oat
+*.oath
+*.spm
+
+# --- Legacy messy scrapbook (pre-rebuild); excluded until triaged ---
+Navigation_system*.py
+new_map.py
+train_model/
+*_researchpaper.tex
+*.ipynb
+!notebooks/**/*.ipynb
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Tooling / caches
+.ipynb_checkpoints
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# Restartability artifacts / template archives (redundant with the assembled indexes)
+data/interim/tiles/parts/
+*.blg
+
+# --- Manuscript sources: not distributed in this repository ---
+New_paper/
